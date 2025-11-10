@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم النخبة - أطيب المأكولات الشرقية</title>
+    
+    <!-- أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8B0000; 
+            --secondary-color: #D4AF37; 
+            --text-color: #333;
+            --light-bg: #f9f9f9;
+            --dark-bg: #2c2c2c;
+            --white: #fff;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        h1,h2,h3 { font-family: 'Amiri', serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--light-bg); color: var(--text-color); line-height: 1.6; overflow-x: hidden; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+        .section-padding { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; color: var(--primary-color); font-size: 2.25rem; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; right: 50%; transform: translateX(50%); width: 80px; height: 3px; background-color: var(--secondary-color); }
+        .btn { display: inline-block; background-color: var(--secondary-color); color: var(--primary-color); padding: 12px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; transition: var(--transition); border: none; cursor: pointer; font-size: 1rem; }
+        .btn:hover { background-color: #e6c158; transform: translateY(-3px); }
+        .btn-secondary { background-color: transparent; color: var(--white); border: 2px solid var(--white); }
+        .btn-secondary:hover { background-color: var(--white); color: var(--primary-color); }
+
+        /* Header */
+        header { background-color: var(--primary-color); color: var(--white); padding: 15px 0; box-shadow: var(--shadow); position: sticky; top: 0; z-index: 1000; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.75rem; font-weight: bold; display: flex; align-items: center; color: var(--white); text-decoration: none; }
+        .logo i { margin-left: 10px; color: var(--secondary-color); }
+        .desktop-nav ul { display: flex; list-style: none; }
+        .desktop-nav ul li { margin-left: 25px; }
+        .desktop-nav ul li a { color: var(--white); text-decoration: none; font-weight: 500; transition: var(--transition); padding: 5px 0; position: relative; }
+        .desktop-nav ul li a::after { content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px; background-color: var(--secondary-color); transition: var(--transition); }
+        .desktop-nav ul li a:hover { color: var(--secondary-color); }
+        .desktop-nav ul li a:hover::after { width: 100%; }
+
+        /* Mobile menu */
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+        .mobile-nav { position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh; background-color: var(--primary-color); z-index: 1001; transition: var(--transition); padding: 80px 20px 20px; box-shadow: -5px 0 15px rgba(0,0,0,0.1); }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav ul { list-style: none; }
+        .mobile-nav ul li { margin-bottom: 20px; }
+        .mobile-nav ul li a { color: var(--white); text-decoration: none; font-size: 1.2rem; display: block; padding: 10px; border-radius: 5px; transition: var(--transition); }
+        .mobile-nav ul li a:hover { background-color: rgba(255,255,255,0.1); color: var(--secondary-color); }
+        .close-menu { position: absolute; top: 20px; left: 20px; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .overlay.active { opacity: 1; visibility: visible; }
+
+        /* Hero */
+        .hero { background-color: var(--primary-color); background-image: linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)), url('https://picsum.photos/1470/900?random=hero'); background-size: cover; background-position: center center; height: 100vh; min-height: 600px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--white); }
+        .hero-content h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.25rem; margin-bottom: 30px; max-width: 600px; margin-left:auto;margin-right:auto;}
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+
+        /* Menu */
+        .menu-categories { display: flex; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; gap: 10px; }
+        .category-btn { background-color: var(--light-bg); border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; transition: var(--transition); font-weight: 500; }
+        .category-btn.active, .category-btn:hover { background-color: var(--primary-color); color: var(--white); }
+        .menu-category-content:not(.active) { display: none; }
+        .menu-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 30px; }
+        .menu-item { background-color: var(--light-bg); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); }
+        .menu-item:hover { transform: translateY(-5px); }
+        .menu-item-img img { width: 100%; height: 200px; object-fit: cover; transition: var(--transition); }
+        .menu-item-content { padding: 20px; }
+        .menu-item-title { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .menu-item-title h3 { color: var(--primary-color); }
+        .price { color: var(--secondary-color); font-weight: bold; font-size: 1.1rem; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 15px; }
+        .gallery-item { height: 200px; overflow: hidden; border-radius: 10px; box-shadow: var(--shadow); position: relative; cursor: pointer; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition); }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        /* About */
+        .about-content { display: flex; align-items: center; flex-wrap: wrap; gap: 40px; }
+        .about-text { flex:1; min-width:300px; }
+        .features { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; margin-top:30px; }
+        .feature { text-align:center; padding:20px; background-color: var(--light-bg); border-radius:10px; transition: var(--transition); }
+        .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+        .feature i { font-size:2rem; color: var(--primary-color); margin-bottom: 15px; }
+        .about-image { flex:1; min-width:300px; border-radius:10px; overflow:hidden; box-shadow: var(--shadow); }
+        .about-image img { width:100%; display:block; }
+
+        /* Contact */
+        .form-group { margin-bottom:20px; }
+        .form-group input, .form-group textarea { width:100%; padding:12px 15px; border:1px solid #ddd; border-radius:5px; font-size:1rem; transition: var(--transition); }
+        .form-group textarea { height:150px; resize: vertical; }
+
+        /* Footer */
+        footer { background-color: var(--dark-bg); color: var(--white); padding:50px 0 20px; }
+        .footer-bottom { text-align:center; padding-top:20px; border-top:1px solid #444; color:#ccc; }
+
+        @media(max-width:992px){.desktop-nav{display:none;}.mobile-menu-btn{display:block;}.hero-content h1{font-size:2.5rem;}.about-content{flex-direction:column;gap:30px;}}
+        @media(max-width:480px){.hero-content h1{font-size:2rem;}.hero-content p{font-size:1rem;}.btn{padding:10px 20px;}.section-padding{padding:40px 0;}.menu-items{grid-template-columns:1fr;}}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="#home" class="logo"><i class="fas fa-utensils"></i> مطعم النخبة</a>
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#menu">قائمة الطعام</a></li>
+                    <li><a href="#gallery">معرض الصور</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="open-menu"><i class="fas fa-bars"></i></button>
+        </div>
+    </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav">
+    <button class="close-menu" id="close-menu"><i class="fas fa-times"></i></button>
+    <ul>
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#menu">قائمة الطعام</a></li>
+        <li><a href="#gallery">معرض الصور</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1>تجربة المذاق الشرقي الأصيل</h1>
+                <p>ندعوك لتذوق أشهى المأكولات التي تحكي قصصًا من عبق التراث العربي، في أجواء تجمع بين الفخامة والدفء.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn">اكتشف قائمتنا</a>
+                    <a href="#contact" class="btn btn-secondary">احجز طاولتك الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="menu-section section-padding">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-down">قائمة الطعام</h2>
+            <div class="menu-categories" data-aos="fade-up">
+                <button class="category-btn active" data-category="main">الأطباق الرئيسية</button>
+                <button class="category-btn" data-category="appetizers">المقبلات</button>
+                <button class="category-btn" data-category="desserts">الحلويات</button>
+                <button class="category-btn" data-category="drinks">المشروبات</button>
+            </div>
+            <div id="main" class="menu-category-content active">
+                <div class="menu-items">
+                    <div class="menu-item" data-aos="fade-right" data-aos-delay="100">
+                        <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=mansaf" alt="صورة طبق المنسف"></div>
+                        <div class="menu-item-content"><div class="menu-item-title"><h3>المنسف الأردني</h3><span class="price">18.50 $</span></div><p>طبق الأرز واللحم الضأن المطبوخ بالجميد، يقدم مع المكسرات والزينة.</p></div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-right" data-aos-delay="200">
+                        <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=kabsa" alt="صورة طبق الكبسة"></div>
+                        <div class="menu-item-content"><div class="menu-item-title"><h3>الكبسة السعودية</h3><span class="price">17.00 $</span></div><p>أرز بسمتي فاخر، مطبوخ بمرقة الدجاج أو اللحم مع التوابل الشرقية.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="appetizers" class="menu-category-content">
+                <div class="menu-items">
+                    <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
+                        <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=hummus" alt="صورة الحمص"></div>
+                        <div class="menu-item-content"><div class="menu-item-title"><h3>الحمص بالطحينة</h3><span class="price">5.50 $</span></div><p>حمص ناعم مع الطحينة وزيت الزيتون البكر والبهارات.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="desserts" class="menu-category-content">
+                <div class="menu-items">
+                    <div class="menu-item" data-aos="flip-up">
+                        <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=kunafa" alt="صورة الكنافة"></div>
+                        <div class="menu-item-content"><div class="menu-item-title"><h3>الكنافة النابلسية</h3><span class="price">8.50 $</span></div><p>عجينة كنافة ذهبية محشوة بالجبنة الحلوة، مغطاة بالقطر والفستق الحلبي.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="drinks" class="menu-category-content">
+                <div class="menu-items">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=tea" alt="صورة الشاي"></div>
+                        <div class="menu-item-content"><div class="menu-item-title"><h3>الشاي بالنعناع</h3><span class="price">3.00 $</span></div><p>شاي أخضر أو أحمر تقليدي مع أوراق النعناع الطازج.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section><section id="menu" class="menu-section section-padding">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-down">قائمة الطعام</h2>
+        
+        <div class="menu-categories" data-aos="fade-up">
+            <button class="category-btn active" data-category="main">الأطباق الرئيسية</button>
+            <button class="category-btn" data-category="appetizers">المقبلات</button>
+            <button class="category-btn" data-category="desserts">الحلويات</button>
+            <button class="category-btn" data-category="drinks">المشروبات</button>
+        </div>
+
+        <!-- الأطباق الرئيسية -->
+        <div id="main" class="menu-category-content active">
+            <div class="menu-items">
+                <!-- كرر هذا div لكل وجبة -->
+                <!-- مثال: -->
+                <div class="menu-item" data-aos="fade-right" data-aos-delay="100">
+                    <div class="menu-item-img">
+                        <img src="https://picsum.photos/300/200?random=1" alt="طبق رئيسي 1">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title"><h3>طبق رئيسي 1</h3><span class="price">15.00 $</span></div>
+                        <p>وصف طبق رئيسي 1.</p>
+                    </div>
+                </div>
+                <!-- كرر div فوق 50 مرة وغيّر الرقم والاسم والوصف -->
+            </div>
+        </div>
+
+        <!-- المقبلات -->
+        <div id="appetizers" class="menu-category-content">
+            <div class="menu-items">
+                <div class="menu-item" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="menu-item-img">
+                        <img src="https://picsum.photos/300/200?random=51" alt="مقبلات 1">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title"><h3>مقبلات 1</h3><span class="price">5.50 $</span></div>
+                        <p>وصف المقبلات 1.</p>
+                    </div>
+                </div>
+                <!-- كرر div فوق 50 مرة -->
+            </div>
+        </div>
+
+        <!-- الحلويات -->
+        <div id="desserts" class="menu-category-content">
+            <div class="menu-items">
+                <div class="menu-item" data-aos="flip-up">
+                    <div class="menu-item-img">
+                        <img src="https://picsum.photos/300/200?random=101" alt="حلويات 1">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title"><h3>حلويات 1</h3><span class="price">6.50 $</span></div>
+                        <p>وصف الحلويات 1.</p>
+                    </div>
+                </div>
+                <!-- كرر div فوق 50 مرة -->
+            </div>
+        </div>
+
+        <!-- المشروبات -->
+        <div id="drinks" class="menu-category-content">
+            <div class="menu-items">
+                <div class="menu-item" data-aos="fade-up">
+                    <div class="menu-item-img">
+                        <img src="https://picsum.photos/300/200?random=151" alt="مشروب 1">
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-title"><h3>مشروب 1</h3><span class="price">3.00 $</span></div>
+                        <p>وصف المشروب 1.</p>
+                    </div>
+                </div>
+                <!-- كرر div فوق 50 مرة -->
+            </div>
+        </div>
+
+    </div>
+</section><!-- بداية 50 وجبة -->
+<div class="menu-item" data-aos="fade-right" data-aos-delay="100">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=1" alt="وجبة 1"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>المنسف الأردني</h3><span class="price">18.50 $</span></div><p>طبق الأرز واللحم الضأن المطبوخ بالجميد، يقدم مع المكسرات والزينة.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="200">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=2" alt="وجبة 2"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>الكبسة السعودية</h3><span class="price">17.00 $</span></div><p>أرز بسمتي فاخر، مطبوخ بمرقة الدجاج أو اللحم مع التوابل الشرقية.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="300">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=3" alt="وجبة 3"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>المشاوي المشكلة</h3><span class="price">22.00 $</span></div><p>تشكيلة من كباب اللحم والشيش طاووق والريش المشوية على الفحم.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="400">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=4" alt="وجبة 4"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>المقلوبة الفلسطينية</h3><span class="price">16.50 $</span></div><p>أرز بالخضار واللحم مقلوب بطريقة رائعة مع البهارات الخاصة.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="500">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=5" alt="وجبة 5"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>الفتة المصرية</h3><span class="price">15.50 $</span></div><p>أرز وخبز مقلي بالمرقة واللحم مع صلصة الطماطم واللبن.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="600">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=6" alt="وجبة 6"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>اليخنة اللبنانية</h3><span class="price">17.50 $</span></div><p>طبق شهي من اللحم والخضار المطبوخ ببطء مع التوابل اللبنانية الأصيلة.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="700">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=7" alt="وجبة 7"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>الدجاج المشوي بالفرن</h3><span class="price">14.50 $</span></div><p>دجاج متبل ومشوي في الفرن مع صلصة الأعشاب والخضار.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="800">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=8" alt="وجبة 8"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>الكفتة السورية</h3><span class="price">16.00 $</span></div><p>كفتة لحم متبلة بالبهارات تقدم مع صلصة الطماطم والأرز.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="900">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=9" alt="وجبة 9"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>السمك المشوي على الفحم</h3><span class="price">23.00 $</span></div><p>سمك طازج متبل ومشوي على الفحم مع لمسة من الليمون والأعشاب.</p></div>
+</div>
+
+<div class="menu-item" data-aos="fade-right" data-aos-delay="1000">
+    <div class="menu-item-img"><img src="https://picsum.photos/300/200?random=10" alt="وجبة 10"></div>
+    <div class="menu-item-content"><div class="menu-item-title"><h3>الريش بالصلصة</h3><span class="price">24.00 $</span></div><p>ريش لحم الضأن مطبوخة بصلصة البهارات الشرقية الغنية.</p></div>
+</div>
+
+<!-- يمكن تكرار نفس النمط وتغيير الصورة والاسم والوصف لكل وجبة حتى تصل إلى 50 وجبة -->
+
+    <!-- Gallery -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-down">لحظات من مطعم النخبة</h2>
+            <div class="gallery">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="https://picsum.photos/250/200?random=9" alt="صورة تصميم المطعم الداخلي"></div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200"><img src="https://picsum.photos/250/200?random=10" alt="صورة طاولة طعام مرتبة"></div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="300"><img src="https://picsum.photos/250/200?random=11" alt="صورة أطباق طعام متنوعة"></div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400"><img src="https://picsum.photos/250/200?random=12" alt="صورة حلويات عربية"></div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500"><img src="https://picsum.photos/250/200?random=13" alt="صورة مدخل المطعم"></div>
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="600"><img src="https://picsum.photos/250/200?random=14" alt="صورة طبق مقبلات"></div>
+            </div>
+            </div><section id="gallery" class="gallery-section section-padding">
+    <div class="container">
+        <h2 class="section-title" data-aos="fade-down">لحظات من مطعم النخبة</h2>
+        <div class="gallery">
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="100"><img src="https://picsum.photos/250/200?random=1" alt="صورة تصميم المطعم الداخلي"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="200"><img src="https://picsum.photos/250/200?random=2" alt="صورة طاولة طعام مرتبة"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="300"><img src="https://picsum.photos/250/200?random=3" alt="صورة أطباق طعام متنوعة"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="400"><img src="https://picsum.photos/250/200?random=4" alt="صورة حلويات عربية"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="500"><img src="https://picsum.photos/250/200?random=5" alt="صورة مدخل المطعم"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="600"><img src="https://picsum.photos/250/200?random=6" alt="صورة طبق مقبلات"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="700"><img src="https://picsum.photos/250/200?random=7" alt="صورة مطبخ المطعم"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="800"><img src="https://picsum.photos/250/200?random=8" alt="صورة فريق العمل"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="900"><img src="https://picsum.photos/250/200?random=9" alt="صورة مشروبات"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="1000"><img src="https://picsum.photos/250/200?random=10" alt="صورة حلويات إضافية"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="1100"><img src="https://picsum.photos/250/200?random=11" alt="صورة أطباق رئيسية"></div>
+            <div class="gallery-item" data-aos="fade-up" data-aos-delay="1200"><img src="https://picsum.photos/250/200?random=12" alt="صورة أجواء المطعم"></div>
+        </div>
+    </div>
+</section>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-down">قصتنا</h2>
+            <div class="about-content">
+                <div class="about-text" data-aos="fade-left">
+                    <h3>أصالة الطعم.. وفخامة المكان</h3>
+                    <p>تأسس مطعم النخبة في عام 2010 برؤية واضحة: تقديم أشهى وأفضل المأكولات الشرقية الأصيلة بلمسة عصرية. نحن نؤمن بأن الطعام هو لغة حب وتراث، ولذلك نستخدم فقط المكونات الطازجة والمحلية لضمان أعلى جودة.</p>
+                    <p>الشيف الرئيسي لدينا، بخبرة تمتد لأكثر من عشرين عامًا في المطابخ الشرقية، يضمن لكم تجربة طعام لا تُنسى في كل زيارة.</p>
+                    <div class="features">
+                        <div class="feature" data-aos="zoom-in" data-aos-delay="100"><i class="fas fa-leaf"></i><h4>مكونات طازجة</h4></div>
+                        <div class="feature" data-aos="zoom-in" data-aos-delay="200"><i class="fas fa-award"></i><h4>جودة مضمونة</h4></div>
+                        <div class="feature" data-aos="zoom-in" data-aos-delay="300"><i class="fas fa-mug-hot"></i><h4>أجواء عائلية</h4></div>
+                    </div>
+                </div>
+                <div class="about-image" data-aos="fade-right"><img src="https://picsum.photos/500/350?random=chef" alt="صورة الشيف الرئيسي"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-down">تواصل معنا وحجز الطاولة</h2>
+            <form data-aos="fade-up">
+                <div class="form-group">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="رقم الهاتف" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="رسالتك أو طلب الحجز" required></textarea>
+                </div>
+                <button type="submit" class="btn">إرسال</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p style="text-align:center;">© 2025 مطعم النخبة. جميع الحقوق محفوظة.</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration:1000, once:true });
+
+    // Menu filter
+    const categoryBtns = document.querySelectorAll('.category-btn');
+    const menuContents = document.querySelectorAll('.menu-category-content');
+    categoryBtns.forEach(btn => {
+        btn.addEventListener('click', ()=>{
+            categoryBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const category = btn.dataset.category;
+            menuContents.forEach(c => c.classList.remove('active'));
+            document.getElementById(category).classList.add('active');
+        });
+    });
+
+    // Mobile menu
+    const openBtn = document.getElementById('open-menu');
+    const closeBtn = document.getElementById('close-menu');
+    const mobileNav = document.getElementById('mobile-nav');
+    const overlay = document.getElementById('overlay');
+
+    openBtn.addEventListener('click', ()=>{
+        mobileNav.classList.add('active');
+        overlay.classList.add('active');
+    });
+    closeBtn.addEventListener('click', ()=>{
+        mobileNav.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+    overlay.addEventListener('click', ()=>{
+        mobileNav.classList.remove('active');
+        overlay.classList.remove('active');
+    });
+</script>
+</body>
+</html><section id="gallery" class="galler
